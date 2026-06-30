@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Multiplica con Simón</title>
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<div id="cielo">
+    <div id="sol"></div>
+    <div class="nube nube1"></div>
+    <div class="nube nube2"></div>
+    <div class="nube nube3"></div>
+    <div id="pasto"></div>
+</div>
+
+<div id="contenedor">
+
+    <div id="oso">🐻</div>
+
+    <div id="dialogo">
+        ¡Hola Simón!<br><br>
+        ¿Qué quieres hacer hoy?
+    </div>
+
+    <div id="menu">
+        <button id="btnHistoria">📚 Historia</button>
+        <button id="btnRandom">🎲 Random</button>
+    </div>
+
+    <div id="juego">
+
+        <div id="barraSuperior">
+            <div id="vidas">❤️❤️❤️</div>
+            <div id="puntaje">⭐ 0</div>
+        </div>
+
+        <h2 id="modo">Historia</h2>
+
+        <div id="infoJuego">
+            <p id="tablaActual">Tabla 1</p>
+            <p id="contadorPregunta">Pregunta 1 de 10</p>
+            <div id="barra">
+                <div id="progreso"></div>
+            </div>
+        </div>
+
+        <h1 id="pregunta">1 × 1 = ?</h1>
+
+        <div id="opciones">
+            <button class="opcion"></button>
+            <button class="opcion"></button>
+            <button class="opcion"></button>
+            <button class="opcion"></button>
+        </div>
+
+        <p id="mensaje"></p>
+
+    </div>
+
+    <div id="pantallaFinal" style="display:none;">
+        <h1>🎉</h1>
+        <p id="textoFinal"></p>
+        <button id="reiniciar">Volver al menú</button>
+    </div>
+
+</div>
+
+<script src="script.js"></script>
+
+</body>
+</html>

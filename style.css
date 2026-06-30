@@ -1,0 +1,501 @@
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    font-family:Arial, Helvetica, sans-serif;
+    overflow:hidden;
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:#87CEEB;
+}
+
+/* ========================= */
+/* FONDO */
+/* ========================= */
+
+#cielo{
+    position:fixed;
+    inset:0;
+    background:linear-gradient(
+        #7fd3ff 0%,
+        #b9ebff 60%,
+        #7ed957 60%,
+        #62c64c 100%
+    );
+    overflow:hidden;
+}
+
+#sol{
+    position:absolute;
+    width:90px;
+    height:90px;
+    right:40px;
+    top:35px;
+    background:#FFD93D;
+    border-radius:50%;
+    box-shadow:0 0 40px #FFD93D;
+    animation:brillar 3s infinite;
+}
+
+@keyframes brillar{
+
+    50%{
+        transform:scale(1.08);
+    }
+
+}
+
+.nube{
+
+    position:absolute;
+    width:130px;
+    height:45px;
+
+    background:white;
+
+    border-radius:50px;
+
+    opacity:.95;
+
+}
+
+.nube::before{
+
+    content:"";
+
+    position:absolute;
+
+    width:55px;
+    height:55px;
+
+    background:white;
+
+    border-radius:50%;
+
+    left:18px;
+    top:-22px;
+
+}
+
+.nube::after{
+
+    content:"";
+
+    position:absolute;
+
+    width:60px;
+    height:60px;
+
+    background:white;
+
+    border-radius:50%;
+
+    right:15px;
+    top:-30px;
+
+}
+
+.nube1{
+
+    top:70px;
+
+    left:-180px;
+
+    animation:moverNube 28s linear infinite;
+
+}
+
+.nube2{
+
+    top:180px;
+
+    left:-250px;
+
+    animation:moverNube 36s linear infinite;
+
+}
+
+.nube3{
+
+    top:120px;
+
+    left:-320px;
+
+    animation:moverNube 42s linear infinite;
+
+}
+
+@keyframes moverNube{
+
+    from{
+
+        transform:translateX(0);
+
+    }
+
+    to{
+
+        transform:translateX(calc(100vw + 500px));
+
+    }
+
+}
+
+#pasto{
+
+    position:absolute;
+
+    bottom:0;
+
+    width:100%;
+
+    height:40%;
+
+}
+
+/* ========================= */
+/* TARJETA */
+/* ========================= */
+
+#contenedor{
+
+    position:relative;
+
+    z-index:5;
+
+    width:min(92vw,430px);
+
+    min-height:760px;
+
+    background:white;
+
+    border-radius:35px;
+
+    padding:25px;
+
+    box-shadow:0 20px 40px rgba(0,0,0,.25);
+
+    display:flex;
+
+    flex-direction:column;
+
+    align-items:center;
+
+}
+
+/* ========================= */
+/* OSO */
+/* ========================= */
+
+#oso{
+
+    font-size:90px;
+
+    animation:flotar 2s infinite ease-in-out;
+
+}
+
+@keyframes flotar{
+
+    0%{
+
+        transform:translateY(0);
+
+    }
+
+    50%{
+
+        transform:translateY(-10px);
+
+    }
+
+    100%{
+
+        transform:translateY(0);
+
+    }
+
+}
+
+/* ========================= */
+/* DIALOGO */
+/* ========================= */
+
+#dialogo{
+
+    width:100%;
+
+    margin-top:15px;
+
+    background:#FFF9D8;
+
+    border-radius:20px;
+
+    padding:18px;
+
+    text-align:center;
+
+    font-size:22px;
+
+    color:#555;
+
+    box-shadow:0 6px 15px rgba(0,0,0,.15);
+
+}
+
+/* ========================= */
+/* BOTONES */
+/* ========================= */
+
+#menu{
+
+    width:100%;
+
+    margin-top:35px;
+
+    display:flex;
+
+    flex-direction:column;
+
+    gap:18px;
+
+}
+
+button{
+
+    border:none;
+
+    border-radius:22px;
+
+    padding:20px;
+
+    font-size:24px;
+
+    font-weight:bold;
+
+    cursor:pointer;
+
+    transition:.2s;
+
+}
+
+button:hover{
+
+    transform:scale(1.03);
+
+}
+
+button:active{
+
+    transform:scale(.96);
+
+}
+
+#btnHistoria{
+
+    background:#53c9ff;
+
+    color:white;
+
+}
+
+#btnRandom{
+
+    background:#FFB347;
+
+    color:white;
+
+}
+
+/* ========================= */
+/* JUEGO */
+/* ========================= */
+
+#juego{
+
+    display:none;
+
+    width:100%;
+
+    margin-top:25px;
+
+}
+
+#barraSuperior{
+
+    display:flex;
+
+    justify-content:space-between;
+
+    align-items:center;
+
+    margin-bottom:20px;
+
+}
+
+#vidas{
+
+    font-size:30px;
+
+}
+
+#puntaje{
+
+    font-size:24px;
+
+    color:#ff9800;
+
+    font-weight:bold;
+
+}
+
+#modo{
+
+    text-align:center;
+
+    color:#444;
+
+    margin-bottom:25px;
+
+}
+
+#pregunta{
+
+    text-align:center;
+
+    font-size:52px;
+
+    color:#333;
+
+    margin-bottom:30px;
+
+}
+
+#opciones{
+
+    display:grid;
+
+    grid-template-columns:1fr 1fr;
+
+    gap:15px;
+
+}
+
+.opcion{
+
+    background:#63CFFF;
+
+    color:white;
+
+}
+
+.opcion.correcta{
+
+    background:#4CAF50;
+
+}
+
+.opcion.incorrecta{
+
+    background:#F44336;
+
+}
+
+#mensaje{
+
+    margin-top:20px;
+
+    text-align:center;
+
+    font-size:24px;
+
+    min-height:40px;
+
+    font-weight:bold;
+
+}
+
+#btnSiguiente{
+
+    display:none;
+
+    width:100%;
+
+    margin-top:20px;
+
+    background:#8BC34A;
+
+    color:white;
+
+}
+
+/* ========================= */
+/* FINAL */
+/* ========================= */
+
+#pantallaFinal{
+
+    display:none;
+
+    width:100%;
+
+    margin-top:30px;
+
+    text-align:center;
+
+}
+
+#tituloFinal{
+
+    font-size:70px;
+
+    margin-bottom:15px;
+
+}
+
+#textoFinal{
+
+    font-size:26px;
+
+    color:#555;
+
+    margin-bottom:25px;
+
+}
+
+#reiniciar{
+
+    width:100%;
+
+    background:#53c9ff;
+
+    color:white;
+
+}
+
+@media(max-width:500px){
+
+    #contenedor{
+
+        min-height:720px;
+
+    }
+
+    #pregunta{
+
+        font-size:42px;
+
+    }
+
+    button{
+
+        font-size:20px;
+
+    }
+
+}
